@@ -10,6 +10,8 @@ import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
 import { Posts } from "./collections/Posts";
 import { Tags } from "./collections/Tags";
+import { Categories } from "./collections/Categories";
+import { Subscribers } from "./collections/Subscribers";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -21,7 +23,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Posts, Tags],
+  collections: [Users, Media, Posts, Tags, Categories, Subscribers],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
