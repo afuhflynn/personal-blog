@@ -1,6 +1,8 @@
 # Full-Stack Personal Blog & CMS
 
-This project is a full-featured personal blog created with Next.js and Payload CMS. It serves as a practical demonstration of content management, publication workflows, and full-stack development patterns. The application includes a complete CMS for managing posts, categories, and media, alongside a polished, user-facing frontend.
+This project is a full-stack personal blog built with Next.js and Payload CMS. Inspired by a Frontend Mentor challenge, it expands on the original frontend design by adding a complete backend and content management system to demonstrate full-stack development patterns and content workflows.
+
+![Web App Preview](link-to-your-image-here.png)
 
 This project was built to demonstrate proficiency in:
 - Content delivery patterns
@@ -81,7 +83,3 @@ Follow these instructions to get the project running on your local machine.
     ```
 
 The application will be available at `http://localhost:3000`. The Payload admin panel can be accessed at `http://localhost:3000/admin`.
-
-## How to Present This Project
-
-"Created a full-featured blog with a custom CMS, commenting, and newsletter integration. This project demonstrates modern content delivery patterns and automated email workflows, showcasing skills in both frontend and backend development."
