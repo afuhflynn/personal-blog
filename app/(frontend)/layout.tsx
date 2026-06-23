@@ -7,6 +7,8 @@ import { ThemeToggle } from "@/components/Theme/ThemeToggle"; // Import ThemeTog
 
 import "@/styles/styles.css";
 import "@/app/globals.css";
+import { Suspense } from "react";
+import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   description:
@@ -43,25 +45,26 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${josefinSans.variable} ${josefinSans.className} antialiased`}
+        className={`${josefinSans.variable} ${josefinSans.className} antialiased bg-black`}
       >
-        <ThemeProvider>
-          {" "}
-          {/* Wrap content with ThemeProvider */}
-          <header className="main-header">
-            <nav>
-              <Link href="/">
-                <a>Home</a>
-              </Link>
-              {/* Add more navigation links here if needed */}
-            </nav>
-            <ThemeToggle /> {/* Add theme toggle button */}
-          </header>
+        {/* <ThemeProvider> */}
+        {/* Wrap content with ThemeProvider */}
+        <header className="main-header">
+          <nav>
+            <Link href="/" prefetch>
+              Home
+            </Link>
+            {/* Add more navigation links here if needed */}
+          </nav>
+          {/* <ThemeToggle />  */}
+          {/* Add theme toggle button */}
+        </header>
+
+        <Suspense fallback={<div>Loading...</div>}>
           <main>{children}</main>
-          <footer className="main-footer">
-            <p>&copy; {new Date().getFullYear()} My Personal Blog</p>
-          </footer>
-        </ThemeProvider>
+        </Suspense>
+        <Footer />
+        {/* </ThemeProvider> */}
       </body>
     </html>
   );

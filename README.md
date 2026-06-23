@@ -52,17 +52,20 @@ Follow these instructions to get the project running on your local machine.
 ### Installation & Setup
 
 1.  **Clone the repository:**
+
     ```bash
-    git clone https://github.com/your-username/personal-blog.git
+    git clone https://github.com/afuhflynn/personal-blog.git
     cd personal-blog
     ```
 
 2.  **Install dependencies:**
+
     ```bash
     pnpm install
     ```
 
 3.  **Set up environment variables:**
+
     Create a `.env` file in the root of the project and add the following variables.
 
     ```env
@@ -72,12 +75,15 @@ Follow these instructions to get the project running on your local machine.
     ```
 
 4.  **Run the database:**
+
     If you have Docker installed, you can easily start a PostgreSQL instance:
+
     ```bash
     docker run --name blog-db -e POSTGRES_DB=blogdb -e POSTGRES_USER=youruser -e POSTGRES_PASSWORD=yourpassword -p 5432:5432 -d postgres
     ```
 
 5.  **Run the development server:**
+
     ```bash
     pnpm dev
     ```

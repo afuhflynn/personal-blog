@@ -1,20 +1,20 @@
-import type { CollectionConfig } from 'payload/types';
+import type { CollectionConfig } from "payload";
 
 export const Categories: CollectionConfig = {
-  slug: 'categories',
+  slug: "categories",
   admin: {
-    useAsTitle: 'name',
+    useAsTitle: "name",
   },
   access: {
     read: () => true,
-    create: ({ req }) => req.user?.collection === 'users',
-    update: ({ req }) => req.user?.collection === 'users',
-    delete: ({ req }) => req.user?.collection === 'users',
+    create: ({ req }) => req.user?.collection === "users",
+    update: ({ req }) => req.user?.collection === "users",
+    delete: ({ req }) => req.user?.collection === "users",
   },
   fields: [
     {
-      name: 'name',
-      type: 'text',
+      name: "name",
+      type: "text",
       required: true,
       unique: true,
     },

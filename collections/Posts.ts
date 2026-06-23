@@ -1,84 +1,84 @@
-import type { CollectionConfig } from 'payload/types'
-import { formatSlug } from '../lib/utils' // Assuming you have a utils file with formatSlug
+import type { CollectionConfig } from "payload";
+import { formatSlug } from "../lib/utils"; // Assuming you have a utils file with formatSlug
 
 export const Posts: CollectionConfig = {
-  slug: 'posts',
+  slug: "posts",
   admin: {
-    useAsTitle: 'title',
-    defaultColumns: ['title', 'slug', 'updatedAt'],
+    useAsTitle: "title",
+    defaultColumns: ["title", "slug", "updatedAt"],
   },
   access: {
     read: () => true,
-    create: ({ req }) => req.user?.collection === 'users',
-    update: ({ req }) => req.user?.collection === 'users',
-    delete: ({ req }) => req.user?.collection === 'users',
+    create: ({ req }) => req.user?.collection === "users",
+    update: ({ req }) => req.user?.collection === "users",
+    delete: ({ req }) => req.user?.collection === "users",
   },
   hooks: {
     beforeChange: [
       ({ data }) => {
         if (data.title) {
-          data.slug = formatSlug(data.title)
+          data.slug = formatSlug(data.title);
         }
-        return data
+        return data;
       },
     ],
   },
   fields: [
     {
-      name: 'title',
-      type: 'text',
+      name: "title",
+      type: "text",
       required: true,
     },
     {
-      name: 'author',
-      type: 'relationship',
-      relationTo: 'users',
+      name: "author",
+      type: "relationship",
+      relationTo: "users",
     },
     {
-      name: 'publishedAt',
-      type: 'date',
+      name: "publishedAt",
+      type: "date",
       admin: {
         date: {
-          pickerAppearance: 'dayOnly',
+          pickerAppearance: "dayOnly",
         },
       },
     },
     {
-      name: 'tags',
-      type: 'relationship',
-      relationTo: 'tags',
+      name: "tags",
+      type: "relationship",
+      relationTo: "tags",
       hasMany: true,
     },
     {
-      name: 'content',
-      type: 'richText', // This will use the lexical editor
+      name: "content",
+      type: "richText", // This will use the lexical editor
     },
     {
-      name: 'status',
-      type: 'select',
+      name: "status",
+      type: "select",
       options: [
         {
-          label: 'Draft',
-          value: 'draft',
+          label: "Draft",
+          value: "draft",
         },
         {
-          label: 'Published',
-          value: 'published',
+          label: "Published",
+          value: "published",
         },
       ],
-      defaultValue: 'draft',
+      defaultValue: "draft",
       admin: {
-        position: 'sidebar',
+        position: "sidebar",
       },
     },
     {
-      name: 'slug',
-      type: 'text',
+      name: "slug",
+      type: "text",
       unique: true,
       index: true,
       admin: {
-        position: 'sidebar',
+        position: "sidebar",
       },
     },
   ],
-}
+};
